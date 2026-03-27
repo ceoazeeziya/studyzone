@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY ZONE EDUCATION</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>STUDY ZONE EDUCATION 🐍</h1>
+            <p>Eat the letters in ABC order!</p>
+            <button id="btn-start" class="btn primary">Start English (A-Z)</button>
+            <button id="btn-start-malayalam" class="btn primary" style="background-color: var(--primary-yellow); color: var(--text-dark);">Start Malayalam (അ-ങ്ങ)</button>
+            <button id="btn-start-arabic" class="btn primary" style="background-color: #8A2BE2;">Start Arabic (ا-ي)</button>
+            <button id="btn-options" class="btn secondary">Options</button>
+        </div>
+
+        <!-- Options Screen -->
+        <div id="options-screen" class="screen hidden">
+            <h2>Options ⚙️</h2>
+            
+            <div class="option-group">
+                <label>Snake Color:</label>
+                <div class="color-picker">
+                    <button class="color-btn green selected" data-color="#4CAF50"></button>
+                    <button class="color-btn blue" data-color="#2196F3"></button>
+                    <button class="color-btn red" data-color="#F44336"></button>
+                    <button class="color-btn purple" data-color="#9C27B0"></button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label>Sound & Music:</label>
+                <button id="btn-toggle-sound" class="btn-small primary">Sound: ON</button>
+            </div>
+
+            <div class="option-group">
+                <label>Background:</label>
+                <button id="btn-toggle-bg" class="btn-small">Change Garden</button>
+            </div>
+
+            <button id="btn-back-options" class="btn warning">Back to Menu</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="target-letter-box"><span id="target-label">Next: </span><span id="target-letter">A</span></div>
+                <div class="score-box">Score: <span id="score">0</span></div>
+            </div>
+            
+            <div class="game-board-container">
+                <canvas id="game-board" width="400" height="400"></canvas>
+            </div>
+            
+            <div class="mobile-controls">
+                <button id="btn-up" class="control-btn">↑</button>
+                <div class="control-row">
+                    <button id="btn-left" class="control-btn">←</button>
+                    <button id="btn-right" class="control-btn">→</button>
+                </div>
+                <button id="btn-down" class="control-btn">↓</button>
+            </div>
+            
+            <p class="hint-text">Use Arrow Keys or Buttons to move!</p>
+            <button id="btn-quit" class="btn-small danger">Quit Game</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h1 class="bounce">Oops! 💥</h1>
+            <p id="gameover-reason">You ate the wrong letter or hit the wall!</p>
+            <p class="final-score">Score: <span id="final-score-val">0</span> / <span id="final-score-max">26</span></p>
+            <button id="btn-restart" class="btn primary">Try Again!</button>
+            <button id="btn-back-over" class="btn secondary">Main Menu</button>
+        </div>
+
+        <!-- Win Screen -->
+        <div id="win-screen" class="screen hidden">
+            <h1 class="rainbow">You Win! 🎉</h1>
+            <p id="win-message">You ate all the letters!</p>
+            <button id="btn-next-level" class="btn warning hidden">Next Level (Words!)</button>
+            <button id="btn-play-again" class="btn primary">Play Again!</button>
+            <button id="btn-back-win" class="btn secondary">Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="sound-eat" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+    <audio id="sound-wrong" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" preload="auto"></audio>
+    <audio id="sound-win" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3" preload="auto"></audio>
+    <audio id="bgm" src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" loop preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
